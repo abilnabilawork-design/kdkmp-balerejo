@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Stok | Gerai KDKMP Balerejo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+  <a href="dashboard-owner.html">Dashboard</a>
+  <a href="manajemen-produk.html">Manajemen Produk</a>
+  <a href="manajemen-stok.html" class="active">Manajemen Stok</a>
+  <a href="penjualan.html">Penjualan</a>
+  <a href="omzet-setoran.html">Omzet & Setoran</a>
+  <a href="laporan.html">Laporan</a>
+  <a href="data-warga.html">Data Warga</a>
+  <a href="manajemen-admin.html">Manajemen Admin</a>
+</nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL PENGELOLA</p>
+        <h1>Manajemen Stok</h1>
+        <p>Kelola persediaan produk Gerai KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <section class="stok-summary">
+      <div class="stok-summary-card">
+        <span>Total Produk</span>
+        <h2 id="jumlahProduk">0</h2>
+      </div>
+
+      <div class="stok-summary-card">
+        <span>Total Stok Menipis</span>
+        <h2 id="jumlahStokMenipis">0</h2>
+      </div>
+
+      <div class="stok-summary-card">
+        <span>Total Stok Habis</span>
+        <h2 id="jumlahStokHabis">0</h2>
+      </div>
+    </section>
+
+    <section class="stok-panel">
+      <div class="stok-panel-heading">
+        <div>
+          <h2>Catat Perubahan Stok</h2>
+          <p>Masukkan pencatatan stok produk.</p>
+        </div>
+      </div>
+
+      <form id="formStok">
+
+        <div class="stok-form-grid">
+
+          <div class="stok-field">
+            <label for="produkStok">Pilih Produk</label>
+            <select id="produkStok" required>
+              <option value="">Memuat produk...</option>
+            </select>
+          </div>
+
+          <div class="stok-field">
+            <label for="jenisPerubahan">Jenis Perubahan</label>
+            <select id="jenisPerubahan" required>
+              <option value="Masuk">Stok Masuk</option>
+              <option value="Keluar">Stok Keluar</option>
+              <option value="Penyesuaian">Penyesuaian Stok</option>
+            </select>
+          </div>
+
+          <div class="stok-field">
+            <label for="jumlahStok" id="labelJumlah">Jumlah Stok</label>
+            <input
+              type="number"
+              id="jumlahStok"
+              min="1"
+              step="1"
+              placeholder="Masukkan jumlah"
+              required
+            >
+          </div>
+
+          <div class="stok-field">
+            <label for="keteranganStok">Keterangan</label>
+            <input
+              type="text"
+              id="keteranganStok"
+              placeholder="Contoh: Pembelian barang dari pemasok"
+            >
+          </div>
+
+        </div>
+
+        <p class="stok-catatan" id="catatanStok">
+          Stok masuk akan menambahkan persediaan produk.
+        </p>
+
+        <div class="stok-form-actions">
+          <button type="submit" id="tombolSimpanStok">
+            Simpan Perubahan Stok
+          </button>
+        </div>
+
+        <div id="pesanStok"></div>
+
+      </form>
+    </section>
+
+    <section class="stok-panel">
+      <div class="stok-panel-heading">
+        <div>
+          <h2>Daftar Persediaan Produk</h2>
+          <p>Pantau jumlah stok setiap produk.</p>
+        </div>
+      </div>
+
+      <div class="stok-table-wrapper">
+        <table class="stok-table">
+          <thead>
+            <tr>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Stok</th>
+              <th>Satuan</th>
+              <th>Status Stok</th>
+            </tr>
+          </thead>
+          <tbody id="daftarStok">
+            <tr>
+              <td colspan="5">Memuat data stok...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="stok-panel">
+      <div class="stok-panel-heading">
+        <div>
+          <h2>Riwayat Perubahan Stok</h2>
+          <p>Catatan stok masuk, keluar, dan penyesuaian.</p>
+        </div>
+      </div>
+
+      <div class="stok-table-wrapper">
+        <table class="stok-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Produk</th>
+              <th>Perubahan</th>
+              <th>Jumlah</th>
+              <th>Stok Awal</th>
+              <th>Stok Akhir</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatStok">
+            <tr>
+              <td colspan="7">Memuat riwayat...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/manajemen-stok.js"></script>
+
+</body>
+</html>

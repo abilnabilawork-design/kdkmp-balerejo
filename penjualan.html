@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penjualan | Gerai KDKMP Balerejo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  
+<aside class="dashboard-sidebar">
+  <div class="sidebar-brand">
+    <h2>KDKMP</h2>
+    <p>GERAI BALEREJO</p>
+  </div>
+
+  <p class="sidebar-label">MENU UTAMA</p>
+
+  <nav class="dashboard-nav">
+    <a href="dashboard-admin.html">Dashboard</a>
+    <a href="manajemen-produk.html">Manajemen Produk</a>
+    <a href="manajemen-stok.html">Manajemen Stok</a>
+    <a href="penjualan.html" class="active">Penjualan</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <p>Panel Admin</p>
+    <button id="tombolLogout">Keluar</button>
+  </div>
+</aside>
+
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL PENGELOLA</p>
+        <h1>Penjualan</h1>
+        <p>Catat transaksi penjualan Gerai KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <section class="penjualan-panel">
+      <h2>Informasi Transaksi</h2>
+
+      <div class="penjualan-grid">
+        <div class="penjualan-field">
+          <label for="jenisPenjualan">Jenis Penjualan</label>
+          <select id="jenisPenjualan">
+            <option value="Umum">Penjualan Umum</option>
+            <option value="Subsidi">Pembelian Produk Subsidi</option>
+          </select>
+        </div>
+
+        <div class="penjualan-field" id="kolomNamaPembeli" hidden>
+          <label for="namaPembeli">Nama Warga</label>
+          <input id="namaPembeli" type="text" placeholder="Masukkan nama lengkap warga">
+        </div>
+
+        <div class="penjualan-field">
+          <label for="metodePembayaran">Metode Pembayaran</label>
+          <select id="metodePembayaran">
+            <option value="Tunai">Tunai</option>
+            <option value="Transfer">Transfer</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="penjualan-panel">
+      <h2>Pilih Produk</h2>
+
+      <div class="penjualan-grid">
+        <div class="penjualan-field">
+          <label for="pilihProduk">Produk</label>
+          <select id="pilihProduk">
+            <option value="">Memuat produk...</option>
+          </select>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="jumlahProduk">Jumlah</label>
+          <input type="number" id="jumlahProduk" min="1" step="1" value="1">
+        </div>
+      </div>
+
+      <button type="button" class="btn-tambah-keranjang" id="tombolTambah">
+        + Tambahkan ke Keranjang
+      </button>
+    </section>
+
+    <section class="penjualan-panel">
+      <h2>Keranjang Belanja</h2>
+
+      <div class="penjualan-table-wrapper">
+        <table class="penjualan-table">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Harga</th>
+              <th>Jumlah</th>
+              <th>Subtotal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="isiKeranjang">
+            <tr>
+              <td colspan="5">Keranjang masih kosong.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="penjualan-total">
+        <span>Total Pembayaran</span>
+        <h2 id="totalPembayaran">Rp0</h2>
+      </div>
+
+      <div class="penjualan-actions">
+        <button type="button" id="tombolKosongkan" class="btn-kosongkan">
+          Kosongkan Keranjang
+        </button>
+        <button type="button" id="tombolSimpan" class="btn-simpan-penjualan">
+          Simpan Transaksi
+        </button>
+      </div>
+
+      <div id="pesanPenjualan"></div>
+    </section>
+
+    <section class="penjualan-panel">
+      <h2>Riwayat Penjualan Terbaru</h2>
+
+      <div class="penjualan-table-wrapper">
+        <table class="penjualan-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>ID Transaksi</th>
+              <th>Jenis</th>
+              <th>Pembeli</th>
+              <th>Total</th>
+              <th>Pembayaran</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatPenjualan">
+            <tr>
+              <td colspan="6">Memuat riwayat...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/penjualan.js"></script>
+
+</body>
+</html>

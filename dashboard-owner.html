@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+      <a href="dashboard-owner.html" class="active">Dashboard</a>
+      <a href="manajemen-produk.html">Manajemen Produk</a>
+      <a href="manajemen-stok.html">Manajemen Stok</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="omzet-setoran.html">Omzet & Setoran</a>
+      <a href="laporan.html">Laporan</a>
+<a href="data-warga.html">Data Warga</a>
+<a href="manajemen-admin.html">Manajemen Admin</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    
+
+<header class="dashboard-admin-hero owner-hero">
+  <div>
+    <p>GERAI KDKMP BALEREJO</p>
+    <h1>Halo, <span id="namaOwner">Owner</span>!</h1>
+    <span class="owner-hero-description">
+      Selamat datang! Pantau perkembangan dan kelola seluruh
+      kegiatan Gerai KDKMP Balerejo melalui dashboard ini.
+    </span>
+  </div>
+</header>
+
+
+
+    <section class="dashboard-summary">
+
+      <div class="summary-card">
+        <p>Omzet Hari Ini</p>
+        <h2 id="omzetHariIni">Rp 0</h2>
+        <span>Perkiraan berdasarkan harga produk saat ini</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Transaksi Hari Ini</p>
+        <h2 id="transaksiHariIni">0</h2>
+        <span>Transaksi berhasil</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Total Produk</p>
+        <h2 id="totalProduk">0</h2>
+        <span>Produk aktif</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Stok Menipis</p>
+        <h2 id="stokMenipis">0</h2>
+        <span>Stok 5 atau kurang</span>
+      </div>
+
+    </section>
+
+    <section class="dashboard-content-card">
+      <h2>Aktivitas Transaksi Hari Ini</h2>
+      <div id="daftarAktivitas">
+        Memuat aktivitas...
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/dashboard-owner.js"></script>
+
+</body>
+</html>

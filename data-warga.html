@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Warga | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+      <a href="dashboard-owner.html">Dashboard</a>
+      <a href="manajemen-produk.html">Manajemen Produk</a>
+      <a href="manajemen-stok.html">Manajemen Stok</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="omzet-setoran.html">Omzet & Setoran</a>
+      <a href="laporan.html">Laporan</a>
+      <a href="data-warga.html" class="active">Data Warga</a>
+      <a href="manajemen-admin.html">Manajemen Admin</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL PENGELOLA</p>
+        <h1>Data Warga</h1>
+        <p>Kelola dan pantau data warga KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <section class="dashboard-content-card">
+      <div class="warga-heading">
+  <div>
+    <h2>Daftar Warga</h2>
+    <p>Kelola data warga KDKMP Balerejo.</p>
+  </div>
+
+  <button type="button" id="tombolTambahWarga">
+    + Tambah Warga
+  </button>
+</div>
+      <p style="color:#817477;font-size:13px;margin-top:-10px;margin-bottom:20px;">
+        Cari berdasarkan NIK atau nama lengkap, lalu filter berdasarkan status.
+      </p>
+
+      <div class="filter-warga">
+        <div class="penjualan-field">
+          <label for="cariWarga">Cari Warga</label>
+          <input
+            type="text"
+            id="cariWarga"
+            placeholder="Masukkan NIK atau nama warga..."
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="filterStatus">Status Warga</label>
+          <select id="filterStatus">
+            <option value="">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+          </select>
+        </div>
+
+        <button type="button" id="tombolCariWarga" class="btn-primary">
+          Tampilkan
+        </button>
+      </div>
+
+<!-- FORM TAMBAH / EDIT WARGA -->
+<div id="formWargaModal" class="warga-modal" hidden>
+  <div class="warga-modal-content">
+    <div class="warga-modal-header">
+      <h2 id="judulFormWarga">Tambah Warga</h2>
+      <button type="button" id="tutupFormWarga" aria-label="Tutup">×</button>
+    </div>
+
+    <form id="formWarga">
+      <input type="hidden" id="wargaId">
+
+      <div class="warga-form-grid">
+        <div class="penjualan-field">
+          <label for="wargaNik">NIK (16 digit)</label>
+          <input
+            type="text"
+            id="wargaNik"
+            maxlength="16"
+            inputmode="numeric"
+            pattern="[0-9]{16}"
+            placeholder="Masukkan NIK"
+            required
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="wargaNama">Nama Lengkap</label>
+          <input
+            type="text"
+            id="wargaNama"
+            placeholder="Masukkan nama lengkap"
+            required
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="wargaStatus">Status</label>
+          <select id="wargaStatus" required>
+            <option value="Aktif">Aktif</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+          </select>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="wargaTanggal">Tanggal Daftar</label>
+          <input type="date" id="wargaTanggal">
+        </div>
+
+        <div class="penjualan-field warga-keterangan">
+          <label for="wargaKeterangan">Keterangan</label>
+          <textarea
+            id="wargaKeterangan"
+            rows="3"
+            placeholder="Keterangan tambahan (opsional)"
+          ></textarea>
+        </div>
+      </div>
+
+      <p id="pesanFormWarga"></p>
+
+      <div class="warga-form-actions">
+        <button type="button" id="batalFormWarga">Batal</button>
+        <button type="submit" id="tombolSimpanWarga">Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+      <div class="warga-info">
+        <span id="jumlahWarga">Memuat data...</span>
+      </div>
+
+      <p id="pesanWarga"></p>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+  <tr>
+    <th>No.</th>
+    <th>NIK</th>
+    <th>Nama Lengkap</th>
+    <th>Status</th>
+    <th>Tanggal Daftar</th>
+    <th>Keterangan</th>
+    <th>Aksi</th>
+  </tr>
+</thead>
+          <tbody id="isiDataWarga">
+            <tr>
+              <td colspan="7">Memuat data warga...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-warga">
+        <button type="button" id="tombolSebelumnya" disabled>
+          Sebelumnya
+        </button>
+        <span id="infoHalaman">Halaman 1</span>
+        <button type="button" id="tombolBerikutnya" disabled>
+          Berikutnya
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data-warga.js"></script>
+
+</body>
+</html>

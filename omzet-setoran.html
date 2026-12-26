@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omzet & Setoran | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+  <a href="dashboard-owner.html">Dashboard</a>
+  <a href="manajemen-produk.html">Manajemen Produk</a>
+  <a href="manajemen-stok.html">Manajemen Stok</a>
+  <a href="penjualan.html">Penjualan</a>
+  <a href="omzet-setoran.html" class="active">Omzet & Setoran</a>
+  <a href="laporan.html">Laporan</a>
+  <a href="data-warga.html">Data Warga</a>
+  <a href="manajemen-admin.html">Manajemen Admin</a>
+</nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL PENGELOLA</p>
+        <h1>Omzet & Setoran</h1>
+        <p>Pantau omzet penjualan dan catat setoran Gerai KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <!-- RINGKASAN -->
+    <section class="dashboard-summary">
+
+      <div class="summary-card">
+        <p>Omzet Hari Ini</p>
+        <h2 id="omzetHariIni">Rp0</h2>
+        <span>Total penjualan berhasil</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Penjualan Umum</p>
+        <h2 id="omzetUmum">Rp0</h2>
+        <span>Penjualan non-subsidi</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Penjualan Subsidi</p>
+        <h2 id="omzetSubsidi">Rp0</h2>
+        <span>Penjualan produk subsidi</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Total Belum Disetor</p>
+        <h2 id="belumDisetor">Rp0</h2>
+        <span>Sisa omzet yang belum disetorkan</span>
+      </div>
+
+    </section>
+
+    <!-- REKAP OMZET -->
+     <div class="form-group">
+  <label>Periode laporan Excel</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <input type="date" id="tanggalMulaiExcel">
+    <input type="date" id="tanggalAkhirExcel">
+    <button type="button" id="tombolExportExcel" class="btn-primary">
+      Export Excel
+    </button>
+  </div>
+  <p id="pesanExportExcel"></p>
+</div>
+    <section class="penjualan-panel">
+      <h2>Rekap Omzet</h2>
+
+<div class="penjualan-grid">
+  <div class="penjualan-field">
+    <label for="tanggalMulaiExcel">Tanggal Mulai</label>
+    <input type="date" id="tanggalMulaiExcel">
+  </div>
+
+  <div class="penjualan-field">
+    <label for="tanggalAkhirExcel">Tanggal Akhir</label>
+    <input type="date" id="tanggalAkhirExcel">
+  </div>
+</div>
+
+<button
+  type="button"
+  class="btn-tambah-keranjang"
+  id="tombolExportExcel"
+>
+  <span>📊</span> Download Laporan Excel
+</button>
+
+<p id="pesanExportExcel"></p>
+
+      <div class="penjualan-grid">
+        <div class="penjualan-field">
+          <label for="tanggalRekap">Tanggal Rekap</label>
+          <input type="date" id="tanggalRekap">
+        </div>
+      </div>
+<div class="export-excel-panel">
+  <div class="export-excel-header">
+    <div class="export-excel-icon">
+      <i class="fas fa-file-excel"></i>
+    </div>
+    <div>
+      <h3>Export Laporan Excel</h3>
+      <p>Unduh rekap omzet, transaksi, dan setoran dalam satu file Excel.</p>
+    </div>
+  </div>
+
+  <div class="export-excel-fields">
+    <div>
+      <label for="tanggalMulaiExcel">Tanggal Awal</label>
+      <input type="date" id="tanggalMulaiExcel">
+    </div>
+    <div>
+      <label for="tanggalAkhirExcel">Tanggal Akhir</label>
+      <input type="date" id="tanggalAkhirExcel">
+    </div>
+  </div>
+
+  <button type="button" id="tombolExportExcel">
+    <i class="fas fa-file-excel"></i>
+    Download Laporan Excel
+  </button>
+
+  <p id="pesanExportExcel"></p>
+</div>
+  <h3>Export Laporan Excel</h3>
+  <p>Unduh laporan omzet dan setoran dalam satu file Excel.</p>
+
+  <div class="form-grid">
+    <div>
+      <label for="tanggalMulaiExcel">Tanggal Awal</label>
+      <input type="date" id="tanggalMulaiExcel">
+    </div>
+
+    <div>
+      <label for="tanggalAkhirExcel">Tanggal Akhir</label>
+      <input type="date" id="tanggalAkhirExcel">
+    </div>
+  </div>
+
+  <button type="button" id="tombolExportExcel">
+    <i class="fas fa-file-excel"></i> Download Excel
+  </button>
+
+  <p id="pesanExportExcel"></p>
+</div>
+      <div class="penjualan-table-wrapper">
+        <table class="penjualan-table">
+          <thead>
+            <tr>
+              <th>Jenis Penjualan</th>
+              <th>Jumlah Transaksi</th>
+              <th>Total Omzet</th>
+            </tr>
+          </thead>
+          <tbody id="isiRekap">
+            <tr><td colspan="3">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button type="button" class="btn-tambah-keranjang" id="tombolSlip">
+        Cetak Slip Omzet
+      </button>
+    </section>
+
+    <!-- CATAT OMZET MANUAL -->
+    <section class="penjualan-panel">
+      <h2>Catat Omzet Manual</h2>
+      <p>Masukkan tambahan omzet di luar transaksi website berdasarkan bukti Close Shift.</p>
+
+      <div class="penjualan-grid">
+
+        <div class="penjualan-field">
+          <label for="tanggalOmzetManual">Tanggal Omzet</label>
+          <input type="date" id="tanggalOmzetManual" required>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="tambahanOmzetManual">Tambahan Omzet Manual (Rp)</label>
+          <input
+            type="number"
+            id="tambahanOmzetManual"
+            min="0"
+            step="1"
+            placeholder="Contoh: 300000"
+            required
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="buktiCloseShift">Bukti Close Shift</label>
+          <input
+            type="file"
+            id="buktiCloseShift"
+            accept="image/jpeg,image/png,application/pdf"
+            required
+          >
+          <small>JPG, PNG, atau PDF. Maksimal 10 MB.</small>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="keteranganOmzetManual">Keterangan</label>
+          <input
+            type="text"
+            id="keteranganOmzetManual"
+            placeholder="Keterangan tambahan (opsional)"
+          >
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn-tambah-keranjang"
+        id="tombolSimpanOmzetManual"
+      >
+        Simpan Omzet Manual
+      </button>
+
+      <p id="pesanOmzetManual"></p>
+    </section>
+
+    <!-- CATAT SETORAN -->
+    <section class="penjualan-panel">
+      <h2>Catat Setoran Omzet</h2>
+
+      <div class="penjualan-grid">
+
+        <div class="penjualan-field">
+          <label for="tanggalOmzetSetoran">Tanggal Omzet</label>
+          <input type="date" id="tanggalOmzetSetoran" required>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="tanggalSetoran">Tanggal Setoran</label>
+          <input type="date" id="tanggalSetoran" required>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="jumlahSetoran">Jumlah Setoran (Rp)</label>
+          <input
+            type="number"
+            id="jumlahSetoran"
+            min="1"
+            placeholder="Masukkan nominal"
+            required
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="metodeSetoran">Metode Setoran</label>
+          <select id="metodeSetoran" required>
+            <option value="Tunai">Tunai</option>
+            <option value="Transfer">Transfer Bank</option>
+            <option value="Mobile Banking">Mobile Banking</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="namaPenyetor">Nama Penyetor</label>
+          <input
+            type="text"
+            id="namaPenyetor"
+            placeholder="Nama penyetor"
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="buktiSetoran">Bukti Setoran</label>
+          <input
+            type="file"
+            id="buktiSetoran"
+            accept="image/jpeg,image/png,application/pdf"
+            required
+          >
+          <small>JPG, PNG, atau PDF. Maksimal 10 MB.</small>
+        </div>
+
+      </div>
+
+      <div class="penjualan-field" style="margin-top:18px">
+        <label for="keteranganSetoran">Keterangan</label>
+        <input
+          type="text"
+          id="keteranganSetoran"
+          placeholder="Catatan tambahan (opsional)"
+        >
+      </div>
+
+      <button
+        type="button"
+        class="btn-tambah-keranjang"
+        id="tombolSimpanSetoran"
+      >
+        Simpan Setoran
+      </button>
+
+      <div id="pesanSetoran"></div>
+    </section>
+
+    <!-- RIWAYAT SETORAN -->
+    <section class="penjualan-panel">
+      <h2>Riwayat Setoran</h2>
+
+      <div class="penjualan-table-wrapper">
+        <table class="penjualan-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Omzet</th>
+              <th>Disetor</th>
+              <th>Sisa</th>
+              <th>Status</th>
+              <th>Bukti</th>
+            </tr>
+          </thead>
+
+          <tbody id="riwayatSetoran">
+            <tr><td colspan="6">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/omzet-setoran.js"></script>
+
+</body>
+</html>

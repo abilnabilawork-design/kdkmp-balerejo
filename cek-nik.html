@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Riwayat Pembelian | Gerai KDKMP Balerejo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="images/logo-kdkmp-fixed.png" alt="Logo KDKMP">
+      </div>
+      <div>
+        <h2>GERAI KDKMP</h2>
+        <p>BALEREJO</p>
+      </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <nav>
+      <a href="index.html" class="menu-item">
+        <i data-lucide="house"></i>
+        <span>Beranda</span>
+      </a>
+
+      <a href="katalog.html" class="menu-item">
+        <i data-lucide="package"></i>
+        <span>Katalog Produk</span>
+      </a>
+
+      <a href="cek-nik.html" class="menu-item">
+  <i data-lucide="receipt-text"></i>
+  <span>Cek Riwayat Pembelian Produk Subsidi</span>
+</a>
+
+      <a href="syarat-subsidi.html" class="menu-item">
+        <i data-lucide="file-check"></i>
+        <span>Syarat & Ketentuan Pembelian Produk Subsidi</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i data-lucide="truck"></i>
+        <span>Layanan Pesan Antar <small>Segera Hadir</small></span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i data-lucide="shopping-bag"></i>
+        <span>Belanja Online <small>Segera Hadir</small></span>
+      </a>
+
+      <a href="index.html#lokasi-kontak" class="menu-item">
+        <i data-lucide="map-pin"></i>
+        <span>Lokasi & Kontak Gerai</span>
+      </a>
+    </nav>
+
+    <div class="menu-label management-label">PENGELOLA</div>
+
+    <a href="login.html" class="menu-item">
+      <i data-lucide="user-round"></i>
+      <span>Login Pengelola</span>
+    </a>
+
+    <div class="sidebar-footer">
+      <p>Portal resmi Gerai KDKMP</p>
+      <strong>Desa Balerejo</strong>
+    </div>
+
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="breadcrumb">Portal / <strong>Cek Riwayat Pembelian</strong></div>
+      <div class="topbar-tag">PORTAL WARGA</div>
+    </header>
+
+    <div class="cek-data-page">
+
+      <section class="welcome-card">
+        <div class="welcome-content">
+          <h1>Cek Riwayat Pembelian Subsidi</h1>
+          <p>
+            Periksa status kepesertaan dan riwayat pembelian produk subsidi
+            Anda di Gerai KDKMP Balerejo.
+          </p>
+        </div>
+      </section>
+
+      <section class="info-section cek-data-section">
+        <div class="info-card cek-data-card">
+
+          <h2>Cari Nama Anda</h2>
+          <p>
+            Masukkan nama lengkap sesuai pendaftaran untuk melihat status
+            kepesertaan dan riwayat pembelian produk subsidi Anda.
+          </p>
+
+          <form id="formCekNik">
+
+            <label for="namaWarga">Nama Lengkap</label>
+
+            <input
+              type="text"
+              id="namaWarga"
+              name="namaWarga"
+              placeholder="Ketik nama lengkap Anda"
+              autocomplete="name"
+              required
+            >
+
+            <button type="submit">Cari Riwayat Saya</button>
+
+            <p class="catatan-privasi">
+              NIK dan informasi pribadi lainnya tidak ditampilkan pada halaman ini.
+            </p>
+
+          </form>
+
+          <div id="hasilCekNik"></div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="home-footer">
+      © 2026 Gerai KDKMP Balerejo. Portal Warga Desa Balerejo.
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="assets/js/scripts.js"></script>
+  <script src="js/cek-nik.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+</body>
+</html>

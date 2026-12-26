@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+      <a href="dashboard-admin.html" class="active">Dashboard</a>
+      <a href="manajemen-produk.html">Manajemen Produk</a>
+      <a href="manajemen-stok.html">Manajemen Stok</a>
+      <a href="penjualan.html">Penjualan</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Admin</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+
+<main class="dashboard-main">
+
+  <section class="dashboard-admin-hero">
+    <p class="hero-label">GERAI KDKMP BALEREJO</p>
+    <h1 id="sapaanAdmin">Dashboard Admin</h1>
+    <p>Selamat datang! Kelola kegiatan operasional gerai melalui panel ini.</p>
+  </section>
+
+  <section class="dashboard-admin-section">
+    <h2>Menu Operasional</h2>
+    <p>Pilih menu yang ingin kamu kelola hari ini.</p>
+
+    <div class="menu-admin-grid">
+
+      <a href="manajemen-produk.html" class="menu-admin-card">
+        <div class="menu-admin-icon">📦</div>
+        <h3>Manajemen Produk</h3>
+        <p>Kelola informasi, kategori, harga, dan data produk gerai.</p>
+        <span>Buka Manajemen Produk →</span>
+      </a>
+
+      <a href="manajemen-stok.html" class="menu-admin-card">
+        <div class="menu-admin-icon">📊</div>
+        <h3>Manajemen Stok</h3>
+        <p>Pantau persediaan dan catat setiap perubahan stok produk.</p>
+        <span>Buka Manajemen Stok →</span>
+      </a>
+
+      <a href="penjualan.html" class="menu-admin-card">
+        <div class="menu-admin-icon">🛒</div>
+        <h3>Penjualan</h3>
+        <p>Lakukan transaksi dan layani pembelian pelanggan gerai.</p>
+        <span>Buka Penjualan →</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/dashboard-admin.js"></script>
+
+</body>
+</html>

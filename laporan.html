@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+  <a href="dashboard-owner.html">Dashboard</a>
+  <a href="manajemen-produk.html">Manajemen Produk</a>
+  <a href="manajemen-stok.html">Manajemen Stok</a>
+  <a href="penjualan.html">Penjualan</a>
+  <a href="omzet-setoran.html">Omzet & Setoran</a>
+  <a href="laporan.html" class="active">Laporan</a>
+  <a href="data-warga.html">Data Warga</a>
+  <a href="manajemen-admin.html">Manajemen Admin</a>
+</nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL PENGELOLA</p>
+        <h1>Laporan Operasional</h1>
+        <p>Rekap dan pantau aktivitas Gerai KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <section class="dashboard-content-card">
+      <h2>Filter Periode Laporan</h2>
+
+      <div class="penjualan-grid">
+        <div class="penjualan-field">
+          <label for="tanggalMulai">Tanggal Awal</label>
+          <input type="date" id="tanggalMulai">
+        </div>
+
+        <div class="penjualan-field">
+          <label for="tanggalAkhir">Tanggal Akhir</label>
+          <input type="date" id="tanggalAkhir">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button type="button" id="tombolTampilkan" class="btn-primary">
+          Tampilkan Laporan
+        </button>
+
+        <button type="button" id="tombolCetakLaporan" class="btn-primary">
+          Cetak Laporan
+        </button>
+      </div>
+
+      <p id="pesanLaporan"></p>
+    </section>
+
+    <section class="dashboard-summary">
+
+      <div class="summary-card">
+        <p>Total Penjualan Umum</p>
+        <h2 id="laporanUmum">Rp 0</h2>
+        <span>Transaksi umum berhasil</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Total Penjualan Subsidi</p>
+        <h2 id="laporanSubsidi">Rp 0</h2>
+        <span>Transaksi subsidi berhasil</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Total Omzet Manual</p>
+        <h2 id="laporanManual">Rp 0</h2>
+        <span>Tambahan omzet</span>
+      </div>
+
+      <div class="summary-card">
+        <p>Total Omzet</p>
+        <h2 id="laporanTotalOmzet">Rp 0</h2>
+        <span>Penjualan dan omzet manual</span>
+      </div>
+
+    </section>
+
+    <section class="dashboard-content-card">
+      <h2>Rekap Penjualan</h2>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Transaksi</th>
+              <th>Penjualan Umum</th>
+              <th>Penjualan Subsidi</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody id="isiLaporanPenjualan">
+            <tr>
+              <td colspan="5">Pilih periode untuk menampilkan laporan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-content-card">
+      <h2>Rekap Perubahan Stok</h2>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Stok Masuk</th>
+              <th>Stok Keluar</th>
+              <th>Perubahan</th>
+            </tr>
+          </thead>
+
+          <tbody id="isiLaporanStok">
+            <tr>
+              <td colspan="4">Pilih periode untuk menampilkan laporan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-content-card">
+      <h2>Produk Terlaris</h2>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nama Produk</th>
+              <th>Jumlah Terjual</th>
+              <th>Total Penjualan</th>
+            </tr>
+          </thead>
+
+          <tbody id="isiProdukTerlaris">
+            <tr>
+              <td colspan="4">Pilih periode untuk menampilkan laporan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/laporan.js"></script>
+
+</body>
+</html>
+```

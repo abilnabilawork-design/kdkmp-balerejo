@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Produk | KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+    
+<nav class="dashboard-nav">
+  <a href="dashboard-owner.html">Dashboard</a>
+  <a href="manajemen-produk.html" class="active">Manajemen Produk</a>
+  <a href="manajemen-stok.html">Manajemen Stok</a>
+  <a href="penjualan.html">Penjualan</a>
+  <a href="omzet-setoran.html">Omzet & Setoran</a>
+  <a href="#">Laporan</a>
+  <a href="#">Data Warga</a>
+  <a href="#">Manajemen Admin</a>
+</nav>
+
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PENGELOLAAN GERAI</p>
+        <h1>Manajemen Produk</h1>
+        <p>Kelola katalog, harga, dan informasi produk gerai.</p>
+      </div>
+    </header>
+
+
+<section class="dashboard-content-card category-management">
+
+  <div class="product-page-header">
+    <div>
+      <h2>Manajemen Kategori</h2>
+      <p>Tambah dan kelola kategori produk gerai.</p>
+    </div>
+
+    <button class="product-add-button" id="tombolTambahKategori">
+      + Tambah Kategori
+    </button>
+  </div>
+
+  <div id="formKategori" style="display:none;">
+    <h3 id="judulFormKategori">Tambah Kategori Baru</h3>
+
+    <form id="formTambahKategori">
+      <input type="hidden" id="kategoriId">
+
+      <div>
+        <label>Nama Kategori</label>
+        <input
+          type="text"
+          id="namaKategori"
+          placeholder="Masukkan nama kategori"
+          required
+        >
+      </div>
+
+      <div>
+        <button type="submit" class="product-submit-button">
+          Simpan Kategori
+        </button>
+
+        <button
+          type="button"
+          id="tombolBatalKategori"
+          class="product-cancel-button"
+        >
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table class="product-list">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Nama Kategori</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="daftarKategori">
+        <tr>
+          <td colspan="4">Memuat kategori...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+    
+<section class="dashboard-content-card">
+
+  <div class="product-page-header">
+    <div>
+      <h2>Daftar Produk</h2>
+      <p>Kelola seluruh produk Gerai KDKMP Balerejo.</p>
+    </div>
+
+    <button class="product-add-button" id="tombolTambahProduk">
+      + Tambah Produk
+    </button>
+  </div>
+
+  <div id="formProduk" style="display:none;">
+    <h3 id="judulFormProduk">Tambah Produk Baru</h3>
+
+    <form id="formTambahProduk" class="product-form">
+
+      <input type="hidden" id="produkId">
+
+      <div>
+        <label>Nama Produk</label>
+        <input type="text" id="namaProduk" required placeholder="Masukkan nama produk">
+      </div>
+
+      <div>
+        <label>Kategori</label>
+        <select id="kategoriProduk" required>
+          <option value="">Pilih kategori</option>
+          <option>Bahan pokok</option>
+          <option>Makanan instan</option>
+          <option>Makanan ringan</option>
+          <option>Minuman</option>
+          <option>Kebersihan dan binatu</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Harga Jual (Rp)</label>
+        <input type="number" id="hargaProduk" min="0" required>
+      </div>
+
+      <div>
+        <label>Stok Awal</label>
+        <input type="number" id="stokProduk" min="0" required>
+      </div>
+
+      <div>
+        <label>Satuan</label>
+        <select id="satuanProduk" required>
+          <option value="Pcs">Pcs</option>
+          <option value="Bungkus">Bungkus</option>
+          <option value="Botol">Botol</option>
+          <option value="Liter">Liter</option>
+          <option value="Kg">Kg</option>
+          <option value="Dus">Dus</option>
+          <option value="Paket">Paket</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Status Produk</label>
+        <select id="statusProduk">
+          <option value="Aktif">Aktif</option>
+          <option value="Tidak Aktif">Tidak Aktif</option>
+        </select>
+      </div>
+<div class="full-width">
+  <label>Foto Produk</label>
+  <input
+    type="file"
+    id="fotoProduk"
+    accept="image/*"
+  >
+  <small>Format JPG, PNG, atau WEBP.</small>
+  <img id="previewFotoProduk" style="display:none; width:150px; margin-top:10px; border-radius:10px;">
+</div>
+      <div class="full-width">
+        <button type="submit" class="product-submit-button">
+          Simpan Produk
+        </button>
+        <button type="button" id="tombolBatalProduk" class="product-cancel-button">
+  Batal
+</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table class="product-list">
+<thead>
+  <tr>
+    <th>No.</th>
+    <th>Foto</th>
+          <th>Nama Produk</th>
+          <th>Kategori</th>
+          <th>Harga</th>
+          <th>Stok</th>
+          <th>Satuan</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="daftarProduk">
+        <tr>
+          <td colspan="9">Memuat data produk...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/manajemen-produk.js"></script>
+
+</body>
+</html>

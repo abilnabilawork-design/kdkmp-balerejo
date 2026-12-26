@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Admin | Gerai KDKMP Balerejo</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <h2>KDKMP</h2>
+      <p>GERAI BALEREJO</p>
+    </div>
+
+    <p class="sidebar-label">MENU UTAMA</p>
+
+    <nav class="dashboard-nav">
+      <a href="dashboard-owner.html">Dashboard</a>
+      <a href="manajemen-produk.html">Manajemen Produk</a>
+      <a href="manajemen-stok.html">Manajemen Stok</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="omzet-setoran.html">Omzet & Setoran</a>
+      <a href="laporan.html">Laporan</a>
+      <a href="data-warga.html">Data Warga</a>
+      <a href="manajemen-admin.html" class="active">Manajemen Admin</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Panel Owner</p>
+      <button id="tombolLogout">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-greeting">PANEL OWNER</p>
+        <h1>Manajemen Admin</h1>
+        <p>Kelola akun pengelola Gerai KDKMP Balerejo.</p>
+      </div>
+    </header>
+
+    <section class="dashboard-content-card">
+
+      <div class="admin-heading">
+        <div>
+          <h2>Daftar Pengelola</h2>
+          <p>Daftar akun Owner dan Admin yang terdaftar.</p>
+        </div>
+      </div>
+
+      <div class="admin-statistik">
+        <div class="admin-stat-card">
+          <span>Total Pengelola</span>
+          <strong id="totalPengelola">0</strong>
+        </div>
+
+        <div class="admin-stat-card">
+          <span>Admin Aktif</span>
+          <strong id="totalAdminAktif">0</strong>
+        </div>
+
+        <div class="admin-stat-card">
+          <span>Admin Tidak Aktif</span>
+          <strong id="totalAdminNonaktif">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="penjualan-field">
+          <label for="cariAdmin">Cari Pengelola</label>
+          <input
+            type="text"
+            id="cariAdmin"
+            placeholder="Cari nama atau email..."
+          >
+        </div>
+
+        <div class="penjualan-field">
+          <label for="filterRoleAdmin">Role</label>
+          <select id="filterRoleAdmin">
+            <option value="">Semua Role</option>
+            <option value="Owner">Owner</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="penjualan-field">
+          <label for="filterStatusAdmin">Status</label>
+          <select id="filterStatusAdmin">
+            <option value="">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="warga-info">
+        <span id="jumlahPengelola">Memuat data...</span>
+      </div>
+
+      <p id="pesanAdmin"></p>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nama Lengkap</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Tanggal Dibuat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="isiDataAdmin">
+            <tr>
+              <td colspan="7">Memuat data pengelola...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL EDIT ADMIN -->
+  <div id="modalEditAdmin" class="warga-modal" hidden>
+    <div class="warga-modal-content">
+
+      <div class="warga-modal-header">
+        <h2>Edit Data Admin</h2>
+        <button type="button" id="tutupEditAdmin">×</button>
+      </div>
+
+      <form id="formEditAdmin">
+        <input type="hidden" id="adminId">
+
+        <div class="warga-form-grid">
+          <div class="penjualan-field">
+            <label for="adminNama">Nama Lengkap</label>
+            <input type="text" id="adminNama" required>
+          </div>
+
+          <div class="penjualan-field">
+            <label for="adminEmail">Email</label>
+            <input type="email" id="adminEmail" disabled>
+          </div>
+
+          <div class="penjualan-field">
+            <label for="adminStatus">Status Akun</label>
+            <select id="adminStatus" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Tidak Aktif">Tidak Aktif</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="pesanEditAdmin"></p>
+
+        <div class="warga-form-actions">
+          <button type="button" id="batalEditAdmin">Batal</button>
+          <button type="submit" id="tombolSimpanAdmin">Simpan Perubahan</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/manajemen-admin.js"></script>
+
+</body>
+</html>

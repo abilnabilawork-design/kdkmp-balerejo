@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syarat & Ketentuan Produk Subsidi | KDKMP Balerejo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .subsidy-page {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 28px 50px;
+}
+
+    .subsidy-note {
+      background: #F1ECE8;
+      border: 1px solid #e5d8d4;
+      padding: 20px 22px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      color: #63313a;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .subsidy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .subsidy-card {
+      background: white;
+      border: 1px solid #eee5e2;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 5px 20px rgba(63,10,20,.04);
+    }
+
+    .subsidy-card-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: #F1ECE8;
+      color: #8E2A3A;
+      border-radius: 13px;
+      margin-bottom: 15px;
+    }
+
+    .subsidy-card h2 {
+      font-size: 17px;
+      color: #3F0A14;
+      margin: 0 0 12px;
+    }
+
+    .subsidy-card ul {
+      padding-left: 19px;
+      margin: 0;
+      color: #62565a;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .subsidy-card li {
+      margin-bottom: 5px;
+    }
+
+    .subsidy-bottom {
+      margin-top: 25px;
+      padding: 25px;
+      background: #fff;
+      border: 1px solid #eee5e2;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .subsidy-bottom h2 {
+      color: #3F0A14;
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+
+    .subsidy-bottom p {
+      color: #76696d;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .subsidy-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: #631327;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media(max-width: 700px) {
+      .subsidy-page {
+        padding: 0 16px 35px;
+        margin-top: 22px;
+      }
+
+      .subsidy-hero {
+        padding: 28px 23px;
+      }
+
+      .subsidy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="images/logo-kdkmp-fixed.png" alt="Logo KDKMP">
+    </div>
+    <div>
+      <h2>GERAI KDKMP</h2>
+      <p>BALEREJO</p>
+    </div>
+  </div>
+
+  <div class="menu-label">MENU UTAMA</div>
+
+  <nav>
+    <a href="index.html" class="menu-item">
+      <i data-lucide="house"></i>
+      <span>Beranda</span>
+    </a>
+
+    <a href="katalog.html" class="menu-item">
+      <i data-lucide="package"></i>
+      <span>Katalog Produk</span>
+    </a>
+
+    <a href="cek-nik.html" class="menu-item">
+  <i data-lucide="receipt-text"></i>
+  <span>Cek Riwayat Pembelian Produk Subsidi</span>
+</a>
+
+    <a href="syarat-subsidi.html" class="menu-item active">
+      <i data-lucide="file-check"></i>
+      <span>Syarat & Ketentuan Pembelian Produk Subsidi</span>
+    </a>
+
+    <a href="layanan-pesan-antar.html" class="menu-item">
+  <i data-lucide="truck"></i>
+  <span>Layanan Pesan Antar <small>Segera Hadir</small></span>
+</a>
+    <a href="belanja-online.html" class="menu-item">
+  <i data-lucide="shopping-bag"></i>
+  <span>Belanja Online <small>Segera Hadir</small></span>
+</a>
+
+    <a href="index.html#lokasi-kontak" class="menu-item">
+      <i data-lucide="map-pin"></i>
+      <span>Lokasi & Kontak Gerai</span>
+    </a>
+  </nav>
+
+  <div class="menu-label management-label">PENGELOLA</div>
+
+  <a href="login.html" class="menu-item">
+    <i data-lucide="user-round"></i>
+    <span>Login Pengelola</span>
+  </a>
+
+  <div class="sidebar-footer">
+    <p>Portal resmi Gerai KDKMP</p>
+    <strong>Desa Balerejo</strong>
+  </div>
+</aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="breadcrumb">
+        Portal / <strong>Syarat & Ketentuan</strong>
+      </div>
+      <div class="topbar-tag">INFORMASI WARGA</div>
+    </header>
+
+    <div class="subsidy-page cek-data-page">
+
+      <section class="welcome-card">
+  <div class="welcome-content">
+    <h1>Syarat & Ketentuan Pembelian Produk Subsidi</h1>
+    <p>
+      Informasi persyaratan, batas jumlah, dan periode pembelian
+      produk subsidi di Gerai KDKMP Balerejo.
+    </p>
+  </div>
+</section>
+
+      <div class="subsidy-note">
+        <strong>Perhatian:</strong> Persyaratan setiap produk subsidi dapat
+        berbeda. Ketentuan pembelian mengikuti peraturan pemerintah,
+        ketentuan penyalur resmi, serta kebijakan yang berlaku untuk
+        masing-masing komoditas.
+      </div>
+
+     
+
+<section class="subsidy-grid">
+
+  <article class="subsidy-card">
+    <div class="subsidy-card-icon">
+      <i data-lucide="flame"></i>
+    </div>
+    <h2>1. Gas LPG 3 Kg</h2>
+    <ul>
+      <li><strong>Persyaratan:</strong> KTP dan fotokopi Kartu Keluarga (KK).</li>
+      <li><strong>Batas pembelian:</strong> Maksimal 1 tabung per KK.</li>
+      <li><strong>Periode:</strong> Setiap 10 hari.</li>
+    </ul>
+  </article>
+
+  <article class="subsidy-card">
+    <div class="subsidy-card-icon">
+      <i data-lucide="candy"></i>
+    </div>
+    <h2>2. Rajagula 1 Kg</h2>
+    <ul>
+      <li><strong>Persyaratan:</strong> KTP.</li>
+      <li><strong>Batas pembelian:</strong> Maksimal 2 pcs.</li>
+      <li><strong>Periode:</strong> Setiap hari.</li>
+    </ul>
+  </article>
+
+  <article class="subsidy-card">
+    <div class="subsidy-card-icon">
+      <i data-lucide="droplet"></i>
+    </div>
+    <h2>3. Minyakita 1 Liter</h2>
+    <ul>
+      <li><strong>Persyaratan:</strong> Fotokopi Kartu Keluarga (KK).</li>
+      <li><strong>Batas pembelian:</strong> Maksimal 2 pcs (2 liter).</li>
+      <li><strong>Periode:</strong> Setiap 7 hari.</li>
+    </ul>
+  </article>
+
+  <article class="subsidy-card">
+    <div class="subsidy-card-icon">
+      <i data-lucide="wheat"></i>
+    </div>
+    <h2>4. Beras SPHP 5 Kg</h2>
+    <ul>
+      <li><strong>Persyaratan:</strong> KTP.</li>
+      <li><strong>Batas pembelian:</strong> Maksimal 2 pcs (10 kg).</li>
+      <li><strong>Periode:</strong> Setiap hari.</li>
+    </ul>
+  </article>
+
+</section>
+
+
+      <section class="subsidy-bottom">
+        <h2>Butuh Informasi Lebih Lanjut?</h2>
+        <p>
+          Silakan menghubungi petugas Gerai KDKMP Balerejo untuk memastikan
+          persyaratan khusus sesuai produk subsidi yang ingin dibeli.
+        </p>
+        <a href="index.html" class="subsidy-back">
+          <i data-lucide="arrow-left"></i>
+          Kembali ke Beranda
+        </a>
+      </section>
+
+    </div>
+
+    <footer class="home-footer">
+      © 2026 Gerai KDKMP Balerejo. Portal Warga Desa Balerejo.
+    </footer>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="assets/js/scripts.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+</body>
+</html>

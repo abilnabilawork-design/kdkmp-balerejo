@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk - Gerai KDKMP Balerejo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">K</div>
+      <div>
+        <h2>GERAI KDKMP</h2>
+        <p>BALEREJO</p>
+      </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    
+<nav>
+  <a href="index.html" class="menu-item">
+    <i data-lucide="house"></i>
+    <span>Beranda</span>
+  </a>
+
+  <a href="katalog.html" class="menu-item active">
+    <i data-lucide="package"></i>
+    <span>Katalog Produk</span>
+  </a>
+
+  <a href="cek-nik.html" class="menu-item">
+  <i data-lucide="receipt-text"></i>
+  <span>Cek Riwayat Pembelian Produk Subsidi</span>
+</a>
+
+  <a href="syarat-subsidi.html" class="menu-item">
+  <i data-lucide="file-check"></i>
+  <span>Syarat & Ketentuan Pembelian Produk Subsidi</span>
+</a>
+
+  <a href="layanan-pesan-antar.html" class="menu-item">
+  <i data-lucide="truck"></i>
+  <span>Layanan Pesan Antar <small>Segera Hadir</small></span>
+</a>
+
+  <a href="belanja-online.html" class="menu-item">
+  <i data-lucide="shopping-bag"></i>
+  <span>Belanja Online <small>Segera Hadir</small></span>
+</a>
+  <a href="index.html#lokasi-kontak" class="menu-item">
+    <i data-lucide="map-pin"></i>
+    <span>Lokasi & Kontak Gerai</span>
+  </a>
+</nav>
+
+
+    <div class="menu-label management-label">PENGELOLA</div>
+    <a href="login.html" class="menu-item">♙ <span>Login Pengelola</span></a>
+
+    <div class="sidebar-footer">
+      <p>Portal resmi Gerai KDKMP</p>
+      <strong>Desa Balerejo</strong>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="breadcrumb">Portal / <strong>Katalog Produk</strong></div>
+      <div class="topbar-tag">PORTAL WARGA</div>
+    </header>
+
+    
+<section class="catalog-header">
+  <div class="catalog-header-content">
+    <span class="eyebrow">
+      <i data-lucide="shopping-bag"></i>
+      BELANJA KEBUTUHAN HARIAN
+    </span>
+
+    <h1>Katalog Produk</h1>
+
+    <p>
+      Belanja hemat, belanja cermat.
+      <strong>Hanya di KOPDES!</strong>
+    </p>
+
+    <div class="catalog-header-note">
+      <i data-lucide="badge-check"></i>
+      Produk pilihan untuk kebutuhan sehari-hari
+    </div>
+  </div>
+
+  <div class="catalog-header-visual">
+    <div class="catalog-icon-circle">
+      <i data-lucide="shopping-cart"></i>
+    </div>
+    <span class="catalog-deco deco-one"></span>
+    <span class="catalog-deco deco-two"></span>
+  </div>
+</section>
+
+  <!-- PENCARIAN DAN FILTER KATALOG -->
+<section class="catalog-filter">
+  <input
+    type="text"
+    id="cariProduk"
+    placeholder="Cari nama produk..."
+  >
+
+  <select id="filterKategori">
+    <option value="">Semua Kategori</option>
+  </select>
+<select id="urutkanProduk">
+  <option value="nama">Nama A–Z</option>
+  <option value="termurah">Harga Termurah</option>
+  <option value="termahal">Harga Termahal</option>
+</select>
+  <button type="button" id="resetFilter">
+    Reset
+  </button>
+</section>
+
+<!-- DAFTAR KATEGORI DAN PRODUK -->
+<section id="daftarKategoriKatalog">
+  <div style="text-align:center; padding:30px;">
+    Memuat kategori produk...
+  </div>
+</section>
+
+
+    <footer>
+      © 2026 Gerai KDKMP Balerejo. Portal Warga Desa Balerejo.
+    </footer>
+
+  </main>
+<!-- MODAL DETAIL PRODUK -->
+<div id="modalDetailProduk" class="modal-detail-produk">
+  <div class="detail-produk-content">
+    <button type="button" id="tutupDetailProduk" class="tutup-detail">
+      &times;
+    </button>
+
+    <div id="isiDetailProduk">
+      <!-- Detail produk akan dimuat otomatis -->
+    </div>
+  </div>
+</div>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="js/katalog.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  });
+</script>
+</body>
+</html>
